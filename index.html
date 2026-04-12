@@ -324,9 +324,16 @@
         .perfume-card h3{font-size:11px;margin:8px 0 2px;color:#3a1d7a;font-weight:600}
         .perfume-card p{font-size:10px;color:#6b5b8a;margin:0 0 8px;line-height:1.3}
         .perfume-notes{
-            font-size:9px;color:#9c5ef5;font-weight:600;
-            letter-spacing:.3px;margin:2px 0 0;
-            text-transform:uppercase;
+            display:flex;flex-wrap:wrap;justify-content:center;
+            gap:3px;margin:5px 0 0;
+        }
+        .note-chip{
+            display:inline-block;
+            background:linear-gradient(135deg,rgba(106,56,194,.08),rgba(156,94,245,.12));
+            color:#6a38c2;font-size:8px;font-weight:700;
+            padding:2px 7px;border-radius:20px;
+            letter-spacing:.3px;
+            border:1px solid rgba(106,56,194,.18);
         }
         .also-badge{
             display:inline-block;
@@ -637,13 +644,13 @@ const allPerfumes = {
         { name: "Chance Eau Tendre", brand: "Chanel", notas: "Pomelo, Jazmín, Cedro Blanco", img: "https://fimgs.net/mdimg/perfume/375x500.11522.jpg" },
         { name: "Miss Dior Blooming", brand: "Dior", notas: "Peonía, Sandía, Almizcle", img: "https://fimgs.net/mdimg/perfume/375x500.15801.jpg" },
         { name: "Gucci Bloom", brand: "Gucci", notas: "Jazmín, Tuberosa, Rangoon Creeper", img: "https://fimgs.net/mdimg/perfume/375x500.47017.jpg" },
-        { name: "Peony & Blush Suede", brand: "Jo Malone London", notas: "Peonía, Manzana Roja, Suede", img: "https://fimgs.net/mdimg/perfume/375x500.20021.jpg" }
+        { name: "Peony & Blush Suede", brand: "Jo Malone London", notas: "Peonía, Manzana Roja, Suede", img: "https://fimgs.net/mdimg/perfume/375x500.18767.jpg" }
     ],
     dulce: [
         { name: "Black Opium", brand: "Yves Saint Laurent", notas: "Café Negro, Vainilla, Flor Blanca", img: "https://fimgs.net/mdimg/perfume/375x500.25324.jpg" },
         { name: "La Vie Est Belle", brand: "Lancôme", notas: "Iris, Pralinée, Pachulí", img: "https://fimgs.net/mdimg/perfume/375x500.14982.jpg" },
         { name: "Good Girl", brand: "Carolina Herrera", notas: "Almendra, Jazmín, Cacao", img: "https://fimgs.net/mdimg/perfume/375x500.39681.jpg" },
-        { name: "Cloud", brand: "Ariana Grande", notas: "Lavanda, Pera, Coco Cremoso", img: "https://fimgs.net/mdimg/perfume/375x500.52837.jpg" }
+        { name: "Cloud", brand: "Ariana Grande", notas: "Lavanda, Pera, Coco Cremoso", img: "https://fimgs.net/mdimg/perfume/375x500.50384.jpg" }
     ],
     fuerte: [
         { name: "Sauvage", brand: "Dior", notas: "Bergamota, Ambroxán, Cedro", img: "https://fimgs.net/mdimg/perfume/375x500.31861.jpg" },
@@ -852,12 +859,15 @@ function showResult(){
         +'</div>';
 
     picked.forEach(function(x){
+        var chips = x.notas.split(',').map(function(n){
+            return '<span class="note-chip">'+n.trim()+'</span>';
+        }).join('');
         html += '<div class="perfume-card">'
             +'<span class="also-badge">✦ También te puede encantar</span>'
             +'<img src="'+x.img+'" alt="'+x.name+'" onerror="this.style.background=\'rgba(106,56,194,.1)\';this.style.height=\'70px\'">'
             +'<h3>'+x.name+'</h3>'
             +'<p style="font-size:10px;color:#8a7ab5;margin:1px 0 3px;font-weight:500">'+x.brand+'</p>'
-            +'<p class="perfume-notes">'+x.notas+'</p>'
+            +'<div class="perfume-notes">'+chips+'</div>'
             +'</div>';
     });
 

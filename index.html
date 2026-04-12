@@ -279,24 +279,27 @@
             line-height:1.6;font-style:italic;margin-bottom:14px;
             position:relative;z-index:1;
         }
-        .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
+        .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0 4px;position:relative;z-index:1}
         .stat{
-            background:rgba(255,255,255,.85);border-radius:14px;
-            padding:12px 10px;text-align:center;
+            background:rgba(255,255,255,.8);border-radius:10px;
+            padding:6px 8px;text-align:center;
             border:1px solid rgba(106,56,194,.05);
-            box-shadow:0 2px 8px rgba(106,56,194,.04);
-            transition:transform .2s,box-shadow .2s;
+            box-shadow:0 1px 4px rgba(106,56,194,.04);
             backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
         }
-        .stat:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(106,56,194,.1)}
         .stat-label{
-            font-size:9px;color:#8a7ab5;text-transform:uppercase;
-            letter-spacing:.8px;font-weight:700;
+            font-size:8px;color:#8a7ab5;text-transform:uppercase;
+            letter-spacing:.7px;font-weight:700;
         }
-        .stat-value{font-size:11px;color:#3a1d7a;margin-top:4px;font-weight:500}
+        .stat-value{font-size:10px;color:#3a1d7a;margin-top:2px;font-weight:500;line-height:1.3}
         .tip-text{
-            font-size:11px;color:#6a38c2;margin:12px 0 0;
+            font-size:11px;color:#6a38c2;margin:10px 0 0;
             text-align:center;position:relative;z-index:1;
+        }
+        .ref-label{
+            font-size:10px;color:#8a7ab5;text-align:center;
+            letter-spacing:1px;text-transform:uppercase;font-weight:600;
+            margin:16px 0 8px;opacity:.7;
         }
 
         /* ── perfume grid ── */
@@ -320,13 +323,25 @@
         .perfume-card:hover img{transform:scale(1.06)}
         .perfume-card h3{font-size:11px;margin:8px 0 2px;color:#3a1d7a;font-weight:600}
         .perfume-card p{font-size:10px;color:#6b5b8a;margin:0 0 8px;line-height:1.3}
-        .buy-link{
-            display:block;background:linear-gradient(135deg,#6a38c2,#9c5ef5);
-            color:white;padding:7px;border-radius:8px;font-family:inherit;
-            font-size:10px;font-weight:600;text-decoration:none;text-align:center;
-            transition:all .2s;
+        .perfume-notes{
+            font-size:9px;color:#9c5ef5;font-weight:600;
+            letter-spacing:.3px;margin:2px 0 0;
+            text-transform:uppercase;
         }
-        .buy-link:hover{box-shadow:0 3px 12px rgba(106,56,194,.3);transform:translateY(-1px)}
+        .also-badge{
+            display:inline-block;
+            background:rgba(106,56,194,.08);
+            color:#7c3aed;font-size:8px;font-weight:700;
+            padding:3px 8px;border-radius:20px;
+            letter-spacing:.4px;text-transform:uppercase;
+            border:1px solid rgba(106,56,194,.15);
+            margin-bottom:5px;
+        }
+        .ref-subtitle{
+            font-size:11px;color:#8a7ab5;text-align:center;
+            margin:-6px 0 12px;line-height:1.5;
+            font-style:italic;
+        }
 
         /* ── dupe card ── */
         .dupe-card{
@@ -483,73 +498,73 @@
 
 const questions = [
     {
-        emoji: "🌍", q: "¿Qué ambiente prefieres?", options: [
-            { text: "🏖️ Playa o lugares frescos", type: "citrico" },
-            { text: "🌸 Jardín lleno de flores", type: "floral" },
-            { text: "☕ Cafetería o postres", type: "dulce" },
-            { text: "🌃 Ciudad elegante de noche", type: "fuerte" },
-            { text: "🏔️ Bosque o cabaña de madera", type: "amaderado" },
-            { text: "✈️ Aeropuerto rumbo a una aventura", type: "acuatico" }
+        emoji: "🌍", q: "¿Qué lugar te recarga de energía?", options: [
+            { text: "🏖️ Una playa al amanecer", type: "citrico" },
+            { text: "🌺 Un jardín en plena floración", type: "floral" },
+            { text: "☕ Un café íntimo con buena compañía", type: "dulce" },
+            { text: "🌃 Una terraza de noche con vistas a la ciudad", type: "fuerte" },
+            { text: "🏕️ Un bosque en silencio absoluto", type: "amaderado" },
+            { text: "✈️ Un destino que aún no conoces", type: "acuatico" }
         ]
     },
     {
-        emoji: "🍹", q: "¿Qué bebida te define?", options: [
-            { text: "🍋 Limonada helada", type: "citrico" },
-            { text: "🍵 Té de rosas", type: "floral" },
-            { text: "🍫 Chocolate caliente", type: "dulce" },
-            { text: "🥃 Whisky añejo", type: "fuerte" },
-            { text: "🍷 Vino tinto reserva", type: "amaderado" },
-            { text: "🍸 Cóctel exótico en rooftop", type: "acuatico" }
+        emoji: "✨", q: "¿Cómo quieres sentirte cuando usas tu perfume?", options: [
+            { text: "⚡ Despierto y lleno de vitalidad", type: "citrico" },
+            { text: "🌸 Sensible y especial", type: "floral" },
+            { text: "🤗 Confortado y seguro", type: "dulce" },
+            { text: "💎 Audaz y memorable", type: "fuerte" },
+            { text: "🌿 Tranquilo y con presencia", type: "amaderado" },
+            { text: "🧭 Libre y sin ataduras", type: "acuatico" }
         ]
     },
     {
-        emoji: "👁️", q: "¿Cómo quieres que te perciban?", options: [
-            { text: "😌 Fresco y relajado", type: "citrico" },
-            { text: "🌹 Romántico y delicado", type: "floral" },
-            { text: "🍬 Atractivo y dulce", type: "dulce" },
-            { text: "🖤 Elegante e intenso", type: "fuerte" },
-            { text: "🪵 Sofisticado y misterioso", type: "amaderado" },
-            { text: "🌍 Versátil y cosmopolita", type: "acuatico" }
+        emoji: "🕰️", q: "¿En qué momento del día te sientes en tu mejor versión?", options: [
+            { text: "☀️ Por la mañana, con energía y claridad", type: "citrico" },
+            { text: "🌷 A media mañana, con calma y luz suave", type: "floral" },
+            { text: "🌇 Por la tarde, cuando el ritmo se afloja", type: "dulce" },
+            { text: "🌙 De noche, cuando todo cobra intensidad", type: "fuerte" },
+            { text: "🌅 Al atardecer, en reflexión y silencio", type: "amaderado" },
+            { text: "💫 En cualquier punto de un viaje inesperado", type: "acuatico" }
         ]
     },
     {
-        emoji: "🌤️", q: "¿Qué clima te gusta más?", options: [
-            { text: "☀️ Verano brillante", type: "citrico" },
-            { text: "🌷 Primavera con flores", type: "floral" },
-            { text: "🍂 Otoño templado", type: "dulce" },
-            { text: "❄️ Noche fría de invierno", type: "fuerte" },
-            { text: "🍁 Tarde lluviosa y tranquila", type: "amaderado" },
-            { text: "🌅 Clima perfecto de viaje", type: "acuatico" }
+        emoji: "🎨", q: "¿Qué paleta describe mejor tu estética personal?", options: [
+            { text: "💚 Blancos, verdes frescos y amarillos vivos", type: "citrico" },
+            { text: "🌸 Rosas, mauves y lilas suaves", type: "floral" },
+            { text: "🤍 Cremas, dorados y ámbar cálido", type: "dulce" },
+            { text: "🖤 Negros, borgoña y plateados", type: "fuerte" },
+            { text: "🤎 Ocres, tierra y verde oscuro", type: "amaderado" },
+            { text: "🩵 Azules, grises y blancos nítidos", type: "acuatico" }
         ]
     },
     {
-        emoji: "🎨", q: "¿Cuál es tu color favorito?", options: [
-            { text: "💛 Amarillo o verde lima", type: "citrico" },
-            { text: "💗 Rosa o lavanda", type: "floral" },
-            { text: "✨ Dorado o crema", type: "dulce" },
-            { text: "🖤 Negro o rojo oscuro", type: "fuerte" },
-            { text: "🤎 Marrón o verde bosque", type: "amaderado" },
-            { text: "🩶 Gris o plateado", type: "acuatico" }
+        emoji: "🎵", q: "¿Qué música describe mejor tu energía?", options: [
+            { text: "🎸 Pop vibrante — alegre y contagioso", type: "citrico" },
+            { text: "🎻 Indie folk — delicado y emotivo", type: "floral" },
+            { text: "🎹 Jazz íntimo — cálido y sin prisa", type: "dulce" },
+            { text: "🎧 Electrónica oscura o R&B profundo", type: "fuerte" },
+            { text: "🪕 Acústico — envolvente y sin adornos", type: "amaderado" },
+            { text: "🌐 Lo que suene donde estés en el mundo", type: "acuatico" }
         ]
     },
     {
-        emoji: "🎭", q: "¿Qué actividad disfrutas más?", options: [
-            { text: "🏃 Deportes al aire libre", type: "citrico" },
-            { text: "🌿 Pasear por jardines", type: "floral" },
-            { text: "🎬 Ver películas en casa", type: "dulce" },
-            { text: "🎶 Salidas nocturnas", type: "fuerte" },
-            { text: "📖 Leer junto a la chimenea", type: "amaderado" },
-            { text: "✈️ Viajar y explorar", type: "acuatico" }
+        emoji: "💬", q: "¿Cuál de estas frases te representa más?", options: [
+            { text: "\"La vida es demasiado corta para ir despacio\"", type: "citrico" },
+            { text: "\"Los detalles pequeños son los que importan\"", type: "floral" },
+            { text: "\"Me importan las personas, no las apariencias\"", type: "dulce" },
+            { text: "\"Entro a un lugar y lo tomo como propio\"", type: "fuerte" },
+            { text: "\"Prefiero la profundidad a la velocidad\"", type: "amaderado" },
+            { text: "\"Cada día puede ser el inicio de algo nuevo\"", type: "acuatico" }
         ]
     },
     {
-        emoji: "⏰", q: "¿Cuándo usarás más tu perfume?", options: [
-            { text: "🌅 Día a día, casual", type: "citrico" },
-            { text: "🌼 Citas y momentos especiales", type: "floral" },
-            { text: "🏠 Trabajo y estudio", type: "dulce" },
-            { text: "🌙 Noches y galas", type: "fuerte" },
-            { text: "🍃 Reuniones íntimas", type: "amaderado" },
-            { text: "✈️ Vacaciones y festivales", type: "acuatico" }
+        emoji: "💫", q: "¿Para qué situación eliges tu fragancia favorita?", options: [
+            { text: "🌤️ El día a día — fresco y sin esfuerzo", type: "citrico" },
+            { text: "💐 Una ocasión especial o un encuentro", type: "floral" },
+            { text: "🏙️ Trabajo, estudio o vida cotidiana", type: "dulce" },
+            { text: "🥂 Una noche importante o evento elegante", type: "fuerte" },
+            { text: "🍂 Una cena íntima o reunión cercana", type: "amaderado" },
+            { text: "🌏 Un viaje, festival o aventura", type: "acuatico" }
         ]
     }
 ];
@@ -613,70 +628,65 @@ const profiles = {
 
 const allPerfumes = {
     citrico: [
-        { name: "Acqua di Gio", desc: "Fresca marina de Giorgio Armani", img: "https://fimgs.net/mdimg/perfume/375x500.410.jpg", link: "https://www.amazon.com/s?k=Acqua+di+Gio" },
-        { name: "Light Blue", desc: "Cítrico mediterráneo de D&G", img: "https://fimgs.net/mdimg/perfume/375x500.485.jpg", link: "https://www.amazon.com/s?k=DG+Light+Blue" },
-        { name: "CK One", desc: "Icono unisex cítrico y limpio", img: "https://fimgs.net/mdimg/perfume/375x500.396.jpg", link: "https://www.amazon.com/s?k=CK+One" },
-        { name: "Versace Eau Fraiche", desc: "Fresco, limón y sándalo", img: "https://fimgs.net/mdimg/perfume/375x500.644.jpg", link: "https://www.amazon.com/s?k=Versace+Eau+Fraiche" },
-        { name: "Clinique Happy", desc: "Cítricos florales energizantes", img: "https://fimgs.net/mdimg/perfume/375x500.304.jpg", link: "https://www.amazon.com/s?k=Clinique+Happy" },
-        { name: "Issey Miyake L'Eau", desc: "Fresca acuática, loto y ciclamen", img: "https://fimgs.net/mdimg/perfume/375x500.192.jpg", link: "https://www.amazon.com/s?k=Issey+Miyake" }
+        { name: "Acqua di Gio", brand: "Giorgio Armani", notas: "Bergamota, Romero, Madera", img: "https://fimgs.net/mdimg/perfume/375x500.410.jpg" },
+        { name: "Light Blue", brand: "Dolce & Gabbana", notas: "Cedro, Jazmín, Ámbar", img: "https://fimgs.net/mdimg/perfume/375x500.485.jpg" },
+        { name: "CK One", brand: "Calvin Klein", notas: "Bergamota, Rosa, Almizcle", img: "https://fimgs.net/mdimg/perfume/375x500.396.jpg" },
+        { name: "L'Eau d'Issey", brand: "Issey Miyake", notas: "Loto, Ciclamen, Madera Acuática", img: "https://fimgs.net/mdimg/perfume/375x500.192.jpg" }
     ],
     floral: [
-        { name: "Chance Eau Tendre", desc: "Floral afrutado de Chanel", img: "https://fimgs.net/mdimg/perfume/375x500.11522.jpg", link: "https://www.amazon.com/s?k=Chance+Eau+Tendre" },
-        { name: "Miss Dior Blooming", desc: "Peonía y sandía delicada", img: "https://fimgs.net/mdimg/perfume/375x500.15801.jpg", link: "https://www.amazon.com/s?k=Miss+Dior+Blooming" },
-        { name: "Gucci Bloom", desc: "Jazmín y tuberosa intenso", img: "https://fimgs.net/mdimg/perfume/375x500.47017.jpg", link: "https://www.amazon.com/s?k=Gucci+Bloom" },
-        { name: "Jo Malone Peony Blush", desc: "Peonía, manzana roja y jazmín", img: "https://fimgs.net/mdimg/perfume/375x500.20021.jpg", link: "https://www.amazon.com/s?k=Jo+Malone+Peony" },
-        { name: "YSL Libre", desc: "Lavanda y flor de azahar", img: "https://fimgs.net/mdimg/perfume/375x500.56122.jpg", link: "https://www.amazon.com/s?k=YSL+Libre" },
-        { name: "Replica Flower Market", desc: "Rosas y grosellas de Margiela", img: "https://fimgs.net/mdimg/perfume/375x500.45019.jpg", link: "https://www.amazon.com/s?k=Replica+Flower+Market" }
+        { name: "Chance Eau Tendre", brand: "Chanel", notas: "Pomelo, Jazmín, Cedro Blanco", img: "https://fimgs.net/mdimg/perfume/375x500.11522.jpg" },
+        { name: "Miss Dior Blooming", brand: "Dior", notas: "Peonía, Sandía, Almizcle", img: "https://fimgs.net/mdimg/perfume/375x500.15801.jpg" },
+        { name: "Gucci Bloom", brand: "Gucci", notas: "Jazmín, Tuberosa, Rangoon Creeper", img: "https://fimgs.net/mdimg/perfume/375x500.47017.jpg" },
+        { name: "Peony & Blush Suede", brand: "Jo Malone London", notas: "Peonía, Manzana Roja, Suede", img: "https://fimgs.net/mdimg/perfume/375x500.20021.jpg" }
     ],
     dulce: [
-        { name: "Black Opium", desc: "Café y vainilla de YSL", img: "https://fimgs.net/mdimg/perfume/375x500.25324.jpg", link: "https://www.amazon.com/s?k=Black+Opium+YSL" },
-        { name: "La Vie Est Belle", desc: "Iris y pralinée de Lancôme", img: "https://fimgs.net/mdimg/perfume/375x500.14982.jpg", link: "https://www.amazon.com/s?k=La+Vie+Est+Belle" },
-        { name: "Good Girl", desc: "Almendra, jazmín y cacao de CH", img: "https://fimgs.net/mdimg/perfume/375x500.39681.jpg", link: "https://www.amazon.com/s?k=Good+Girl+Carolina+Herrera" },
-        { name: "Ariana Grande Cloud", desc: "Lavanda y coco cremoso", img: "https://fimgs.net/mdimg/perfume/375x500.52837.jpg", link: "https://www.amazon.com/s?k=Ariana+Grande+Cloud" },
-        { name: "Sol de Janeiro 62", desc: "Caramelo salado y pistache", img: "https://fimgs.net/mdimg/perfume/375x500.49437.jpg", link: "https://www.amazon.com/s?k=Sol+de+Janeiro+62" },
-        { name: "Spicebomb Extreme", desc: "Vainilla y especias de V&R", img: "https://fimgs.net/mdimg/perfume/375x500.29299.jpg", link: "https://www.amazon.com/s?k=Spicebomb+Extreme" }
+        { name: "Black Opium", brand: "Yves Saint Laurent", notas: "Café Negro, Vainilla, Flor Blanca", img: "https://fimgs.net/mdimg/perfume/375x500.25324.jpg" },
+        { name: "La Vie Est Belle", brand: "Lancôme", notas: "Iris, Pralinée, Pachulí", img: "https://fimgs.net/mdimg/perfume/375x500.14982.jpg" },
+        { name: "Good Girl", brand: "Carolina Herrera", notas: "Almendra, Jazmín, Cacao", img: "https://fimgs.net/mdimg/perfume/375x500.39681.jpg" },
+        { name: "Cloud", brand: "Ariana Grande", notas: "Lavanda, Pera, Coco Cremoso", img: "https://fimgs.net/mdimg/perfume/375x500.52837.jpg" }
     ],
     fuerte: [
-        { name: "Dior Sauvage", desc: "Ambroxan y bergamota de Dior", img: "https://fimgs.net/mdimg/perfume/375x500.31861.jpg", link: "https://www.amazon.com/s?k=Dior+Sauvage" },
-        { name: "Bleu de Chanel", desc: "Cedro y sándalo de Chanel", img: "https://fimgs.net/mdimg/perfume/375x500.9099.jpg", link: "https://www.amazon.com/s?k=Bleu+de+Chanel" },
-        { name: "Baccarat Rouge 540", desc: "El perfume más lujoso del mundo", img: "https://fimgs.net/mdimg/perfume/375x500.54277.jpg", link: "https://www.amazon.com/s?k=Baccarat+Rouge+540" },
-        { name: "Tom Ford Oud Wood", desc: "Oud y sándalo exótico", img: "https://fimgs.net/mdimg/perfume/375x500.1826.jpg", link: "https://www.amazon.com/s?k=Tom+Ford+Oud+Wood" },
-        { name: "Libre Intense YSL", desc: "Lavanda y vainilla intensa", img: "https://fimgs.net/mdimg/perfume/375x500.62963.jpg", link: "https://www.amazon.com/s?k=YSL+Libre+Intense" },
-        { name: "Valentino Uomo Intense", desc: "Cuero e iris oscuro", img: "https://fimgs.net/mdimg/perfume/375x500.36575.jpg", link: "https://www.amazon.com/s?k=Valentino+Uomo+Intense" }
+        { name: "Sauvage", brand: "Dior", notas: "Bergamota, Ambroxán, Cedro", img: "https://fimgs.net/mdimg/perfume/375x500.31861.jpg" },
+        { name: "Bleu de Chanel EDP", brand: "Chanel", notas: "Cedro, Sándalo, Incienso", img: "https://fimgs.net/mdimg/perfume/375x500.25967.jpg" },
+        { name: "Baccarat Rouge 540", brand: "Maison Francis Kurkdjian", notas: "Jazmín, Cedro, Azafrán", img: "https://fimgs.net/mdimg/perfume/375x500.54277.jpg" },
+        { name: "Oud Wood", brand: "Tom Ford", notas: "Oud, Sándalo, Vainilla Ahumada", img: "https://fimgs.net/mdimg/perfume/375x500.1826.jpg" }
     ],
     amaderado: [
-        { name: "Terre d'Hermès", desc: "Naranja, cedro y silex", img: "https://fimgs.net/mdimg/perfume/375x500.1577.jpg", link: "https://www.amazon.com/s?k=Terre+Hermes" },
-        { name: "Santal 33", desc: "Sándalo y cuero de Le Labo", img: "https://fimgs.net/mdimg/perfume/375x500.16819.jpg", link: "https://www.amazon.com/s?k=Santal+33+Le+Labo" },
-        { name: "Byredo Gypsy Water", desc: "Pino, sándalo y vainilla", img: "https://fimgs.net/mdimg/perfume/375x500.5765.jpg", link: "https://www.amazon.com/s?k=Byredo+Gypsy+Water" },
-        { name: "D&G The One", desc: "Cedro, ámbar y tabaco", img: "https://fimgs.net/mdimg/perfume/375x500.2056.jpg", link: "https://www.amazon.com/s?k=Dolce+Gabbana+The+One" },
-        { name: "Coco Mademoiselle", desc: "Pachulí, vetiver y elegancia", img: "https://fimgs.net/mdimg/perfume/375x500.611.jpg", link: "https://www.amazon.com/s?k=Coco+Mademoiselle" },
-        { name: "Lancôme Idôle", desc: "Rosa y jazmín amaderado", img: "https://fimgs.net/mdimg/perfume/375x500.55389.jpg", link: "https://www.amazon.com/s?k=Lancome+Idole" }
+        { name: "Terre d'Hermès", brand: "Hermès", notas: "Naranja Amarga, Cedro, Silex", img: "https://fimgs.net/mdimg/perfume/375x500.1577.jpg" },
+        { name: "Santal 33", brand: "Le Labo", notas: "Sándalo, Cedro, Cuero, Cardamomo", img: "https://fimgs.net/mdimg/perfume/375x500.16819.jpg" },
+        { name: "Gypsy Water", brand: "Byredo", notas: "Abedul, Pino, Sándalo, Vainilla", img: "https://fimgs.net/mdimg/perfume/375x500.5765.jpg" },
+        { name: "Coco Mademoiselle", brand: "Chanel", notas: "Naranja, Rosa, Pachulí, Vetiver", img: "https://fimgs.net/mdimg/perfume/375x500.611.jpg" }
     ],
     acuatico: [
-        { name: "Acqua di Gio Profondo", desc: "Ámbar acuático profundo", img: "https://fimgs.net/mdimg/perfume/375x500.60214.jpg", link: "https://www.amazon.com/s?k=Acqua+di+Gio+Profondo" },
-        { name: "D&G Light Blue Forever", desc: "Cítricos marinos eternos", img: "https://fimgs.net/mdimg/perfume/375x500.65262.jpg", link: "https://www.amazon.com/s?k=Light+Blue+Forever" },
-        { name: "Versace Pour Homme", desc: "Ámbar, almizcle y salvia", img: "https://fimgs.net/mdimg/perfume/375x500.2572.jpg", link: "https://www.amazon.com/s?k=Versace+Pour+Homme" },
-        { name: "Clean Reserve Skin", desc: "Piel limpia y notas acuáticas", img: "https://fimgs.net/mdimg/perfume/375x500.39952.jpg", link: "https://www.amazon.com/s?k=Clean+Reserve+Skin" },
-        { name: "Davidoff Cool Water", desc: "El clásico acuático", img: "https://fimgs.net/mdimg/perfume/375x500.507.jpg", link: "https://www.amazon.com/s?k=Davidoff+Cool+Water" },
-        { name: "Bleu de Chanel EDT", desc: "Menta, pomelo y madera", img: "https://fimgs.net/mdimg/perfume/375x500.9099.jpg", link: "https://www.amazon.com/s?k=Bleu+de+Chanel" }
+        { name: "Acqua di Gio Profondo", brand: "Giorgio Armani", notas: "Ámbar, Patchouli Acuático, Musgo", img: "https://fimgs.net/mdimg/perfume/375x500.59532.jpg" },
+        { name: "Pour Homme", brand: "Versace", notas: "Ámbar Marino, Salvia, Cedro", img: "https://fimgs.net/mdimg/perfume/375x500.2572.jpg" },
+        { name: "Cool Water", brand: "Davidoff", notas: "Menta, Lavanda, Almizcle Marino", img: "https://fimgs.net/mdimg/perfume/375x500.507.jpg" },
+        { name: "Bleu de Chanel EDT", brand: "Chanel", notas: "Menta, Pomelo, Cedro, Jengibre", img: "https://fimgs.net/mdimg/perfume/375x500.9099.jpg" }
     ]
 };
 
 const dupeNames = {
-    citrico: "Ocean Breeze", floral: "Jardín de Flores", dulce: "Velvet Noir",
-    fuerte: "Rouge Intense", amaderado: "Bosque Dorado", acuatico: "Nomad Soul"
+    citrico: "Solsticio", floral: "Séraphine", dulce: "Ambrée",
+    fuerte: "Obsidian", amaderado: "Terra Nobile", acuatico: "Deriva"
 };
 const dupeDescs = {
-    citrico: "Inspirado en Acqua di Gio Profumo — frescura marina premium",
-    floral: "Inspirado en Gucci Bloom Intense — jardín floral en tu piel",
-    dulce: "Inspirado en Black Opium — café y vainilla adictiva",
-    fuerte: "Inspirado en Baccarat Rouge 540 — lujo y sofisticación",
-    amaderado: "Inspirado en Santal 33 — elegancia amaderada",
-    acuatico: "Inspirado en Bleu de Chanel — frescura versátil"
+    citrico: "Frescura marina que despierta tus sentidos — bergamota, brisa oceánica y un alma libre que no pasa desapercibida.",
+    floral: "Un jardín en plena floración capturado en un frasco — romántico, delicado e irresistiblemente femenino.",
+    dulce: "Calidez que envuelve, seduce sin esfuerzo — vainilla, caramelo y un magnetismo que todos quieren recordar.",
+    fuerte: "Poder en cada gota — oud oscuro, ámbar y una presencia que domina la habitación antes de que digas una palabra.",
+    amaderado: "Elegancia atemporal enraizada en la tierra — cedro, sándalo y la sofisticación de quien nunca necesita demostrar nada.",
+    acuatico: "Libertad embotellada — ozono, neroli y la esencia del viajero que lleva el mundo entero en sus pulmones."
 };
 const DUPE_IMG = "images/art-of-perfume-dupe.jpg";
 const SHOP_LINK = "https://www.tiktok.com/@artofperfumee?_r=1&_t=ZS-953q10CpmGC";
-const INSTAGRAM = "https://www.instagram.com/artofperfumemx?igsh=bnV3YWZnajdzbzJk";
+const INSTAGRAM = {
+    citrico:   "https://www.instagram.com/artofperfumemx/p/DWhpdm9AZR6/",
+    floral:    "https://www.instagram.com/artofperfumemx/p/DWlnhAnlMUI/",
+    dulce:     "https://www.instagram.com/artofperfumemx/p/DWwGqYglA28/",
+    fuerte:    "https://www.instagram.com/artofperfumemx/p/DWlhYxhlM00/",
+    amaderado: "https://www.instagram.com/artofperfumemx/p/DWyGpZFFQm2/",
+    acuatico:  "https://www.instagram.com/artofperfumemx/p/DWyKWcIld-z/"
+};
 const TIKTOK_SVG = '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.51a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.98a8.21 8.21 0 0 0 4.76 1.52V7.05a4.84 4.84 0 0 1-1-.36z"/></svg>';
 const INSTA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>';
 
@@ -697,10 +707,10 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.rando
 function showWelcome(){
     main.innerHTML = `
         <div class="welcome">
-            <h1>Descubre tu Perfume Ideal</h1>
+            <h1>Tu Perfume, Tu Identidad</h1>
             <div class="welcome-divider"></div>
-            <p class="welcome-sub">Responde unas preguntas rápidas y te revelaremos<br>la fragancia que mejor define tu personalidad.</p>
-            <button class="start-btn" onclick="showCard()">Comenzar <span class="arrow">→</span></button>
+            <p class="welcome-sub">7 preguntas. Un perfil único.<br>Descubre cuál es la tuya con Art of Perfume.</p>
+            <button class="start-btn" onclick="showCard()">Empezar Quiz <span class="arrow">→</span></button>
         </div>`;
 }
 
@@ -731,8 +741,7 @@ function showCard(){
     }
 
     let opts = '';
-    const shuffledOpts = shuffle([...q.options]);
-    shuffledOpts.forEach(function(o){
+    q.options.forEach(function(o){
         opts += `<button class="option-btn" onclick="answer('${o.type}')">${o.text}</button>`;
     });
 
@@ -798,7 +807,7 @@ function showResult(){
     const result = Object.keys(score).reduce(function(a,b){return score[a]>score[b]?a:b});
     const p = profiles[result];
 
-    const picked = shuffle([...allPerfumes[result]]).slice(0,4);
+    const picked = allPerfumes[result].slice(0,4);
 
     let html = '<div class="results">';
 
@@ -823,6 +832,8 @@ function showResult(){
         +'</div>';
 
     // perfume grid with dupe
+    html += '<p class="ref-label">✦ Opciones para tu perfil</p>';
+    html += '<p class="ref-subtitle">El quiz también identificó estas fragancias icónicas que van con tu esencia — son excelentes opciones a explorar.</p>';
     html += '<div class="perfume-grid">'
         +'<div class="dupe-card">'
         +'<span class="dupe-badge">🏆 RECOMENDACIÓN #1</span><br>'
@@ -836,16 +847,17 @@ function showResult(){
         +'<p>Síguenos</p>'
         +'<div class="social-icons">'
         +'<a class="social-icon tiktok" href="'+SHOP_LINK+'" target="_blank" rel="noopener" title="TikTok">'+TIKTOK_SVG+'</a>'
-        +'<a class="social-icon instagram" href="'+INSTAGRAM+'" target="_blank" rel="noopener" title="Instagram">'+INSTA_SVG+'</a>'
+        +'<a class="social-icon instagram" href="'+INSTAGRAM[result]+'" target="_blank" rel="noopener" title="Instagram">'+INSTA_SVG+'</a>'
         +'</div></div>'
         +'</div>';
 
     picked.forEach(function(x){
         html += '<div class="perfume-card">'
+            +'<span class="also-badge">✦ También te puede encantar</span>'
             +'<img src="'+x.img+'" alt="'+x.name+'" onerror="this.style.background=\'rgba(106,56,194,.1)\';this.style.height=\'70px\'">'
             +'<h3>'+x.name+'</h3>'
-            +'<p>'+x.desc+'</p>'
-            +'<a class="buy-link" href="'+x.link+'" target="_blank" rel="noopener">🛒 Ver en tienda</a>'
+            +'<p style="font-size:10px;color:#8a7ab5;margin:1px 0 3px;font-weight:500">'+x.brand+'</p>'
+            +'<p class="perfume-notes">'+x.notas+'</p>'
             +'</div>';
     });
 
